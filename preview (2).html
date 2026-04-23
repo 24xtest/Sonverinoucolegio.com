@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Demo Inicio de sesión</title>
+
+<style>
+body {
+font-family: Arial;
+margin: 0;
+background: #4a86b8; /* blau */
+display: flex;
+flex-direction: column;
+align-items: center;
+}
+
+/* Titel oben */
+.title {
+margin-top: 60px;
+color: white;
+font-size: 32px;
+text-align: center;
+letter-spacing: 2px;
+}
+
+/* Login Box */
+.box {
+margin-top: 40px;
+background: white;
+padding: 20px;
+border-radius: 12px;
+width: 280px;
+box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+input {
+width: 100%;
+padding: 10px;
+margin: 10px 0;
+border-radius: 6px;
+border: 1px solid #ccc;
+}
+
+button {
+width: 100%;
+padding: 10px;
+background: black;
+color: white;
+border: none;
+border-radius: 6px;
+cursor: pointer;
+}
+
+#bottom {
+margin-top: 80px;
+}
+
+#list {
+margin-top: 20px;
+background: white;
+padding: 10px;
+border-radius: 10px;
+display: none;
+width: 280px;
+}
+</style>
+</head>
+
+<body>
+
+<h1 class="title">Colegio Son Veri Nou</h1>
+
+<div class="box">
+<h3>Iniciar sesión</h3>
+<input type="email" id="email" placeholder="Introducir correo electrónico">
+<input type="password" id="password" placeholder="Introducir contraseña">
+<button onclick="saveData()">OK</button>
+</div>
+
+<div id="bottom">
+<button onclick="showData()">Continuar</button>
+</div>
+
+<div id="list"></div>
+
+<script>
+let users = [];
+
+function saveData() {
+let email = document.getElementById("email").value;
+let password = document.getElementById("password").value;
+
+if (email && password) {
+users.push({ email, password });
+document.getElementById("email").value = "";
+document.getElementById("password").value = "";
+alert("¡Guardado!");
+}
+}
+
+function showData() {
+let list = document.getElementById("list");
+list.style.display = "block";
+
+if (users.length === 0) {
+list.innerHTML = "No hay datos guardados.";
+} else {
+let output = "<b>Datos guardados:</b><br>";
+users.forEach(user => {
+output += user.email + " | " + user.password + "<br>";
+});
+list.innerHTML = output;
+}
+}
+</script>
+
+</body>
+</html>
